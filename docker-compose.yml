@@ -1,0 +1,13 @@
+services:
+  quantro:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: "change-this-to-a-long-random-secret"
+      DATABASE_URL: "sqlite:///./data/quantro.db"
+      UPLOAD_DIR: "./data/uploads"
+      REPORT_DIR: "./data/reports"
+      MAX_UPLOAD_MB: "20"
+    volumes:
+      - ./data:/srv/quantro/data
